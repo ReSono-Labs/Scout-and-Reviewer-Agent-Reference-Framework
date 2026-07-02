@@ -1,0 +1,25 @@
+[project]
+name = "agentic-scout-review"
+version = "0.1.0"
+description = "A file-driven scout/reviewer agent framework with full run metrics."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "httpx>=0.27.0",
+  "openai-agents>=0.0.17",
+  "pydantic>=2.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+scout-review-agents = "scout_review_agents.cli:main"
+
+[tool.setuptools.package-data]
+scout_review_agents = ["metric_schema.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

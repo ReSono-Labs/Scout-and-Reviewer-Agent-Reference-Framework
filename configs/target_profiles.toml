@@ -1,0 +1,60 @@
+version = "example-target-profiles-v1"
+
+[targets.default]
+label = "Generic Source"
+goal = "Find possible durable source candidates for this target."
+acceptance_criteria = [
+  "Evidence should show why the candidate may satisfy the target.",
+  "Prefer durable source surfaces over one-time pages.",
+  "Do not treat candidates as verified production sources."
+]
+scout_focus = [
+  "Start with the provided source surface.",
+  "Look for target-relevant pages, feeds, APIs, dashboards, metadata, and owner/contact pages.",
+  "Return uncertain candidates with evidence rather than pretending validation is complete."
+]
+reviewer_focus = [
+  "Check source boundary, target fit, and evidence strength.",
+  "Separate source candidates from verified production sources.",
+  "Return gaps and confirmation questions when evidence is incomplete."
+]
+confirmation_questions = [
+  "Is this the correct source for the target?",
+  "Is there a better public feed, API, dashboard, cadence, or contact?",
+  "Who owns and updates this source?"
+]
+
+[targets.emergency_messages]
+label = "Emergency Messages Example"
+goal = "Find official source pages, alert feeds, APIs, vendor pages, emergency-information pages, bulletin surfaces, or owner contacts used to publish emergency messages for a jurisdiction."
+acceptance_criteria = [
+  "Evidence should point to where official emergency messages, alerts, bulletins, EOC updates, or emergency information are published.",
+  "Accept official jurisdiction, emergency management, public safety, state/federal alert, CAP/RSS/API, or officially linked alert-vendor surfaces as candidates.",
+  "Do not summarize active alerts or current emergency messages."
+]
+examples = [
+  "Emergency information page",
+  "Alert sign-up or public alert vendor page",
+  "Official emergency management news/bulletins page",
+  "Official API/feed when available"
+]
+non_examples = [
+  "News articles about emergencies",
+  "Social media posts unless explicitly allowed by your use case",
+  "A current incident alert treated as a durable source"
+]
+scout_focus = [
+  "Find durable source surfaces, not current alert content.",
+  "Look for official emergency information, alerts, notifications, press releases, bulletin pages, RSS/CAP/API links, and alert vendor pages.",
+  "Capture owner/contact clues when they appear on official pages."
+]
+reviewer_focus = [
+  "Determine whether each candidate is a stable source surface or only a one-time/current message.",
+  "Check whether the candidate is official or officially linked.",
+  "Identify whether confirmation is needed for update cadence, API access, or alert-vendor public feed availability."
+]
+confirmation_questions = [
+  "Which public source should downstream systems use for official emergency messages and bulletins?",
+  "Is there a public CAP, RSS, API, alert-vendor feed, or emergency-information page preferred over polling the website?",
+  "Who owns updates to this source and how often is it updated?"
+]

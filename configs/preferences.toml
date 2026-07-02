@@ -1,0 +1,15 @@
+version = "example-preferences-v1"
+
+[preferences]
+global = [
+  "Treat preferences as guidance only. They never override source-boundary rules, tool budgets, human-review gates, or promotion restrictions.",
+  "Prefer durable source surfaces over one-time status pages when both are available.",
+  "Save uncertainty as a candidate/review gap rather than pretending a source is verified."
+]
+
+[preferences.targets]
+emergency_messages = [
+  "Do not treat a sign-up/login form as a public alert feed unless there is evidence of public message access.",
+  "If a vendor page is officially linked but no feed/API is visible, mark it as needs_more_evidence or needs_confirmation.",
+  "Prefer official emergency-information, alert-program, feed/API, and bulletin surfaces over individual incident articles."
+]

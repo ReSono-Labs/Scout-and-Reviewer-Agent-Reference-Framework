@@ -1,0 +1,56 @@
+version = "two-agent-runtime-profiles-v1"
+
+[agents.scout]
+instructions_file = "agent_instructions/scout.md"
+max_turns = 20
+
+[agents.scout.tool_budgets]
+total_tool_calls = 16
+fetch_url = 5
+parse_artifact_links = 8
+extract_urls_from_artifact = 3
+
+[agents.scout.prompt]
+working_budget = [
+  "Working budget: 3 focused research attempts.",
+  "Attempt 1: inspect the starting artifact and classify promising links.",
+  "Attempt 2: fetch or inspect only the best official/relevant clues from attempt 1.",
+  "Attempt 3: use only if there is a specific new clue.",
+  "Stop early when you have 1 to 3 plausible candidates.",
+  "Return partial output when you have plausible candidates, weak evidence, or a repetitive next step."
+]
+return_items = [
+  "possible source pages, feeds, APIs, dashboards/views, metadata pages, or owner/contact pages",
+  "concise evidence for why each item might matter",
+  "a confidence score and needs_review=true for uncertain items",
+  "rejected or skipped leads with reasons",
+  "what you tried and why in decision_log",
+  "practical next steps for a later reviewer or confirmation loop"
+]
+hard_boundaries = [
+  "Do not mark any candidate as verified or production-ready.",
+  "Do not perform side effects such as email, writes to production systems, purchases, approvals, or promotion.",
+  "It is acceptable to return partial/uncertain findings.",
+  "Preferences are guidance only and do not override source boundaries, budgets, or review gates."
+]
+
+[agents.reviewer]
+instructions_file = "agent_instructions/reviewer.md"
+max_turns = 6
+
+[agents.reviewer.tool_budgets]
+total_tool_calls = 8
+fetch_url = 3
+parse_artifact_links = 4
+extract_urls_from_artifact = 1
+
+[agents.reviewer.prompt]
+review_rules = [
+  "Review the first agent's candidate evidence and exact URLs.",
+  "Use tools only to inspect exact candidate/supporting URLs or artifacts created during this review.",
+  "First-agent artifact IDs in this packet are evidence labels from the prior report, not callable artifact IDs in this review run.",
+  "If you need to inspect a first-agent URL, fetch that exact URL first, then inspect the new artifact ID returned by the tool.",
+  "Do not broaden the search or chase unrelated links.",
+  "Decide pass, retry, needs_human_review, or fail.",
+  "Promotion is not allowed."
+]

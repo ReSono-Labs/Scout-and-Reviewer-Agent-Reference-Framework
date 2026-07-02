@@ -1,0 +1,137 @@
+{
+  "run_id": "20260701T000000Z-example",
+  "entity_name": "Example Entity",
+  "target_key": "emergency_messages",
+  "start_url": "https://example.gov/",
+  "allowed_domains": [
+    "example.gov"
+  ],
+  "allow_linked_domain_fetches": false,
+  "model": "gpt-5.5",
+  "reasoning_effort": "medium",
+  "sequence": [
+    "scout",
+    "reviewer"
+  ],
+  "summary": {
+    "scout_status": "completed",
+    "scout_confidence": 0.82,
+    "candidate_count": 3,
+    "review_status": "needs_human_review",
+    "review_recommended_action": "needs_confirmation",
+    "review_confidence": 0.84,
+    "promotion_allowed": false
+  },
+  "scout": {
+    "agent_name": "Scout Agent",
+    "input_preview": "Two-agent framework first-phase run...",
+    "max_turns": 20,
+    "tool_budgets": {
+      "total_tool_calls": 16,
+      "fetch_url": 5,
+      "parse_artifact_links": 8,
+      "extract_urls_from_artifact": 3
+    },
+    "prompt_cache_key": "asr-example",
+    "output": {
+      "target_key": "emergency_messages",
+      "run_status": "completed",
+      "confidence": 0.82,
+      "summary": "Found plausible durable source candidates from official pages.",
+      "decision_log": [],
+      "possible_candidates": [
+        {
+          "label": "Official emergency information page",
+          "url": "https://example.gov/emergency-information/",
+          "kind": "official_information_page",
+          "claimed_relevance": "Durable source surface for emergency messages.",
+          "evidence": "Linked from the official start URL and contains alert/message links.",
+          "artifact_ids": [
+            "artifact-id"
+          ],
+          "confidence": 0.86,
+          "needs_review": true
+        }
+      ],
+      "rejected_or_skipped": [],
+      "tool_observations": [],
+      "open_questions": [],
+      "next_steps": []
+    },
+    "usage": {
+      "requests": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "reviewer": {
+    "agent_name": "Reviewer Agent",
+    "input_preview": "Two-agent framework second-phase review...",
+    "max_turns": 6,
+    "tool_budgets": {
+      "total_tool_calls": 8,
+      "fetch_url": 3,
+      "parse_artifact_links": 4,
+      "extract_urls_from_artifact": 1
+    },
+    "prompt_cache_key": "asr-example",
+    "output": {
+      "target_key": "emergency_messages",
+      "review_status": "needs_human_review",
+      "recommended_action": "needs_confirmation",
+      "confidence": 0.84,
+      "summary": "Candidates appear relevant, but confirmation is needed before treating any source as authoritative.",
+      "candidate_assessments": [],
+      "evidence_gaps": [
+        "No confirmed public API/feed.",
+        "No confirmed update cadence."
+      ],
+      "required_human_checks": [],
+      "confirmation_questions": [
+        "Which public source should downstream systems use?",
+        "Is there a public feed or API?"
+      ],
+      "retry_instruction": null,
+      "scout_efficiency": {
+        "rating": "good",
+        "useful_tool_calls": [
+          1,
+          3,
+          4
+        ],
+        "low_value_tool_calls": [
+          2
+        ],
+        "notes": [
+          "Some exploratory calls were useful discovery, not waste."
+        ]
+      },
+      "promotion_allowed": false
+    },
+    "usage": {
+      "requests": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "metrics": {
+    "tool_call_count": 0,
+    "artifact_count": 0,
+    "sdk_item_count": 0,
+    "scout_sdk_item_count": 0,
+    "reviewer_sdk_item_count": 0,
+    "run_dir": "runs/20260701T000000Z-example"
+  },
+  "tool_calls": [],
+  "artifacts": [],
+  "sdk_items": {
+    "scout": [],
+    "reviewer": []
+  }
+}
